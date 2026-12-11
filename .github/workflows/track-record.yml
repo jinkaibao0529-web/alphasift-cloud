@@ -11,9 +11,11 @@ name: Track record
 # publishing a duplicate Pages site.
 
 on:
-  schedule:
-    - cron: "37 10 * * 1-5" # asia: 18:37 Beijing (off the half-hour, GitHub drops runs at busy slots)
-    # us session cron removed on purpose: A-share only. Trigger manually with session=us if needed.
+  # GitHub 自带 schedule 已移除：本账号定时派发实测延迟 8~17 小时，会把收盘后该跑的任务拖到次日清晨，
+  # 造成"早上突然推通知"。改为外部确定性触发 workflow_dispatch：
+  #   1) cron-job.org 每工作日 17:57(北京)
+  #   2) 本机 WorkBuddy 18:14 兜底（仅在当天无运行记录时）
+  # us session 仍按需手动触发。
   workflow_dispatch:
     inputs:
       session:
